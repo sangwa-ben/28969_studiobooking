@@ -1,51 +1,79 @@
 # StudioBook
 
-Photography studio booking system built with TypeScript, Oracle SQL, and PL/SQL.
+**Photography studio booking and rental system** · **Student:** Sangwabeni · **ID:** 28969 · **Group:** C
 
-**Student:** Sangwabeni · **Group:** C
+StudioBook lets customers request a photoshoot or studio rental. Staff review the 50% deposit screenshot, manage bookings and payments, and view income reports. Both booking types use the same studio schedule.
 
-## Overview
+| Package | Duration | Price |
+| --- | ---: | ---: |
+| Basic | 1 hour | 20,000 RWF |
+| Standard | 2 hours | 35,000 RWF |
+| Premium | 4 hours | 60,000 RWF |
 
-StudioBook lets customers request a photoshoot or studio rental. Staff review uploaded 50% deposit screenshots, manage bookings and payments, and view income reports. A booking stays pending until staff verify the deposit. The remaining balance is paid at the studio.
+## Capstone phases
 
-## Packages
+### Phase I — Business process
 
-| Package  | Duration | Price        |
-| -------- | -------: | -----------: |
-| Basic    | 1 hour   | 20,000 RWF   |
-| Standard | 2 hours  | 35,000 RWF   |
-| Premium  | 4 hours  | 60,000 RWF   |
+The two BPMN diagrams show the booking flow at two levels: the studio booking overview and the detailed deposit review and payment process.
 
-Both package types share the same availability schedule. Client and photographer portals and automated MoMo checkout are planned for future work.
+#### BPMN 1 — Studio booking overview
 
-## Business process
+![Studio booking options and availability](docs/business_process/bpmn.png)
 
-![StudioBook BPMN booking process](docs/business_process/bpmn.png)
+[Open the editable diagram](docs/business_process/bpmn.drawio) · [Process notes](docs/business_process/booking_lifecycle.md)
 
-[Open the editable BPMN diagram](docs/business_process/bpmn.drawio) · [Process notes](docs/business_process/booking_lifecycle.md)
+#### BPMN 2 — Deposit review and payment
 
-## Database design
+![Deposit review, booking confirmation and studio payment](docs/proposal/portal_booking.png)
 
-[ERD diagram](docs/design/erd.png) · [Data dictionary](docs/design/data_dictionary.md) · [Normalization notes](docs/design/normalization.md)
+[Open the editable diagram](docs/proposal/portal_booking.drawio)
 
-## Other documentation
+### Phase II — Data and logical design
 
-- [Oracle setup guide](database/setup/README.md)
-- [Future portal scope](docs/proposal/portal_scope.md)
+The design includes a five-entity ERD, normalization notes, and a data dictionary.
 
-## Project structure
+- [ERD](docs/design/erd.png)
+- [Data dictionary](docs/design/data_dictionary.md)
+- [Normalization notes](docs/design/normalization.md)
 
-- `src/`: TypeScript server, browser app, and domain checks
-- `static/`: HTML and CSS for the web interface
-- `database/`: Oracle tables, constraints, indexes, views, sample data, and checks
-- `plsql/`: Booking, deposit, payment, status, reporting, and audit packages and triggers
-- `queries/`: Booking reports and revenue analytics
-- `docs/`: Business process, design, and proposal documents
-- `.vscode/`: Workspace settings, tasks, and launch configuration
+The required untouched 500+ row raw dataset, dataset card, quality counts, real normalization examples, and raw-field mapping still need to be added.
 
-## Getting started
+### Phase III — Oracle PDB setup
 
-Requirements: Node.js 22 or newer (see `.nvmrc`) and an Oracle database.
+[Database setup guide](database/setup/README.md) covers the project database setup. Add the PDB, admin-user, tablespace, archive-log, and verification scripts and screenshots from your own Oracle installation.
+
+### Phase IV — Tables and data
+
+Oracle scripts create the tables, constraints, indexes, views, sample records, and integrity checks under `database/`. The exam's staging, cleaning, bulk-load, delete-rule, and run-evidence items still need to be completed against your PDB.
+
+### Phase V — PL/SQL and analysis
+
+The application uses Oracle packages and SQL reports for booking, payments, audit records, and income analysis.
+
+- [StudioBook package](plsql/packages/01_pkg_studiobook.pks)
+- [Reporting package](plsql/analytics/01_pkg_reports.pks)
+- [Revenue analytics](queries/02_revenue_analytics.sql)
+
+### Phase VI — Rules, security, and auditing
+
+The repository includes audit packages and triggers, booking validation, and protected admin sign-in.
+
+- [Audit package and triggers](plsql/audit/01_pkg_audit.pks)
+- [Database validation script](database/tests/02_plsql_validation.sql)
+
+Run these against your own PDB and include the results and security evidence in your submission.
+
+### Phase VII — Web app and presentation
+
+StudioBook's local web app is written in TypeScript and connects to Oracle through the database package. Client and photographer portals and automated MoMo checkout remain future ideas.
+
+- [TypeScript server](src/server.ts)
+- [Browser app](src/client.ts)
+- [Portal proposal](docs/proposal/portal_scope.md)
+
+## Run locally
+
+Requirements: Node.js 22 or newer and an Oracle database with the StudioBook schema and PL/SQL package installed.
 
 ```sh
 npm install
@@ -54,21 +82,15 @@ npm run build
 npm start
 ```
 
-Set `DB_USER`, `DB_PASSWORD`, `DB_CONNECT_STRING`, and `STUDIOBOOK_ADMIN_PASSWORD` in `.env`. Keep this file private. The app binds to `0.0.0.0` by default. Set `HOST=127.0.0.1` to limit access to your own computer.
+Set `DB_USER`, `DB_PASSWORD`, `DB_CONNECT_STRING`, and `STUDIOBOOK_ADMIN_PASSWORD` in `.env`. Keep `.env` private. The server listens on `0.0.0.0` by default; set `HOST=127.0.0.1` to limit it to your computer.
 
-## Database setup
+## Folder guide
 
-1. Create the tables, constraints, indexes, views, and audit log table from `database/ddl/`.
-2. In SQL Developer or SQLcl, run `plsql/00_run_all.sql`.
-3. Load sample data from `database/dml/`.
-4. Check the compiled package with `database/tests/02_plsql_validation.sql`.
-
-## Testing
-
-- TypeScript checks: `npm test`
-- Database checks: scripts in `database/tests/`
-
-## Using VS Code
-
-Open the project folder in VS Code and install the suggested Oracle SQL Developer extension for SQL and PL/SQL files. Use **Terminal → Run Task** for builds and checks, and press **F5** to launch the app after creating `.env`.
-
+- `database/setup/` — Phase III setup guide and scripts
+- `database/ddl/`, `database/dml/`, `database/tests/` — Phase IV schema, sample data, and checks
+- `docs/business_process/` — Phase I BPMN diagram and notes
+- `docs/design/` — Phase II ERD, dictionary, and normalization
+- `plsql/` and `queries/` — Phase V and VI database logic and reports
+- `src/` and `static/` — Phase VII TypeScript app and web files
+- `docs/proposal/` — future portal design and the second BPMN view
+- `.vscode/` — workspace settings, tasks, and launch setup
