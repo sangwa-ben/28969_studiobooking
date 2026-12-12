@@ -18,12 +18,20 @@ StudioBook lets customers request a photoshoot or studio rental. Staff review up
 
 Both package types share the same availability schedule. Client and photographer portals and automated MoMo checkout are planned for future work.
 
-## Documentation
+## Business process
 
-- **Business process:** [BPMN diagram](docs/business_process/bpmn.png) ([editable](docs/business_process/bpmn.drawio)) and [process notes](docs/business_process/booking_lifecycle.md)
-- **Database design:** [ERD](docs/design/erd.png), [data dictionary](docs/design/data_dictionary.md), and [normalization notes](docs/design/normalization.md)
-- **Oracle setup:** [setup guide](database/setup/README.md)
-- **Future portals:** [portal scope](docs/proposal/portal_scope.md)
+![StudioBook BPMN booking process](docs/business_process/bpmn.png)
+
+[Open the editable BPMN diagram](docs/business_process/bpmn.drawio) · [Process notes](docs/business_process/booking_lifecycle.md)
+
+## Database design
+
+[ERD diagram](docs/design/erd.png) · [Data dictionary](docs/design/data_dictionary.md) · [Normalization notes](docs/design/normalization.md)
+
+## Other documentation
+
+- [Oracle setup guide](database/setup/README.md)
+- [Future portal scope](docs/proposal/portal_scope.md)
 
 ## Project structure
 
