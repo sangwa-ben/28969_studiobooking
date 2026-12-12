@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 7827)
+Total output lines: 766
+
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { createServer, IncomingMessage, ServerResponse } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -246,6 +249,28 @@ async function serveFile(res: ServerResponse, filePath: string, contentType: str
   }
 }
 
+async function serveHome(res: ServerResponse): Promise<void> {
+  try {
+    let html = await readFile(resolve(STATIC, "index.html"), "utf8");
+    if (!process.env.DB_PASSWORD) {
+      const message = "Set DB_PASSWORD in innovation/apps/studiobook/.env, then restart the app to load packages.";
+      html = html
+        .replace("Loading studio packages…", "Oracle settings need attention.")
+        .replace('<p class="notice">Loading packages…</p>', `<p class="notice">${message}</p>`);
+    }
+    const body = Buffer.from(html);
+    res.writeHead(200, {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": body.length,
+      "Cache-Control": "no-cache",
+      "X-Content-Type-Options": "nosniff",
+    });
+    res.end(body);
+  } catch {
+    sendJson(res, 404, { error: "File not found." });
+  }
+}
+
 function parseProof(upload: unknown): { buffer: Buffer; mimeType: string } {
   if (!upload || typeof upload !== "object") throw new HttpError(400, "Upload a screenshot of the 50% deposit payment.");
   const dataUrl = (upload as { data_url?: unknown }).data_url;
@@ -287,7 +312,7 @@ function normalizePaymentMethod(value: unknown): string {
 
 async function routeGet(req: IncomingMessage, res: ServerResponse, url: URL): Promise<void> {
   const path = url.pathname;
-  if (path === "/") return serveFile(res, resolve(STATIC, "index.html"), "text/html; charset=utf-8");
+  if (path === "/") return serveHome(res);
   if (path === "/styles.css") return serveFile(res, resolve(STATIC, "styles.css"), "text/css; charset=utf-8");
   if (path === "/app.js") return serveFile(res, CLIENT, "text/javascript; charset=utf-8");
 
@@ -341,73 +366,7 @@ async function routeGet(req: IncomingMessage, res: ServerResponse, url: URL): Pr
       `WITH slots AS (
            SELECT TO_TIMESTAMP(
                       :booking_date || ' ' ||
-                      LPAD(TO_CHAR(TRUNC((540 + (LEVEL - 1) * 30) / 60)), 2, '0') || ':' ||
-                      LPAD(TO_CHAR(MOD(540 + (LEVEL - 1) * 30, 60)), 2, '0'),
-                      'YYYY-MM-DD HH24:MI'
-                  ) AS start_at,
-                  TO_TIMESTAMP(
-                      :booking_date || ' ' ||
-                      LPAD(TO_CHAR(TRUNC((540 + (LEVEL - 1) * 30) / 60)), 2, '0') || ':' ||
-                      LPAD(TO_CHAR(MOD(540 + (LEVEL - 1) * 30, 60)), 2, '0'),
-                      'YYYY-MM-DD HH24:MI'
-                  ) + NUMTODSINTERVAL(:duration_minutes, 'MINUTE') AS end_at
-             FROM dual
-          CONNECT BY LEVEL <= 19
-       )
-       SELECT TO_CHAR(s.start_at, 'HH24:MI') AS available_time
-         FROM slots s
-        WHERE s.start_at > LOCALTIMESTAMP
-          AND s.end_at <= CAST(TRUNC(s.start_at) AS TIMESTAMP) + NUMTODSINTERVAL(18, 'HOUR')
-          AND NOT EXISTS (
-              SELECT 1
-                FROM booking b
-               WHERE b.status <> 'CANCELLED'
-                 AND b.start_at < s.end_at
-                 AND b.end_at > s.start_at
-          )
-        ORDER BY s.start_at`,
-      { booking_date: day, duration_minutes: duration },
-    );
-    return sendJson(res, 200, { available_times: rows.map((row) => row.available_time) });
-  }
-
-  if (path === "/api/bookings") {
-    ensureAdmin(req);
-    const bookings = await queryRows(
-      `SELECT b.booking_id, b.booking_type,
-              CASE WHEN c.client_id IS NOT NULL
-                   THEN c.first_name || ' ' || c.last_name
-                   ELSE p.first_name || ' ' || p.last_name END AS customer_name,
-              COALESCE(c.email, p.email) AS customer_email,
-              COALESCE(c.phone, p.phone) AS customer_phone,
-              sp.package_id, COALESCE(sp.package_name, 'Studio rental') AS package_name,
-              b.customer_notes, b.package_price, CEIL(b.package_price / 2) AS deposit_amount,
-              CASE WHEN b.payment_proof IS NULL THEN 'N' ELSE 'Y' END AS has_payment_proof,
-              COALESCE(pay.total_paid, 0) AS total_paid,
-              b.package_price - COALESCE(pay.total_paid, 0) AS balance_due,
-              TO_CHAR(b.start_at, 'YYYY-MM-DD"T"HH24:MI') AS start_at,
-              TO_CHAR(b.end_at, 'YYYY-MM-DD"T"HH24:MI') AS end_at,
-              b.status
-         FROM booking b
-         LEFT JOIN client c ON c.client_id = b.client_id
-         LEFT JOIN photographer p ON p.photographer_id = b.photographer_id
-         LEFT JOIN service_package sp ON sp.package_id = b.package_id
-         LEFT JOIN (
-             SELECT booking_id, SUM(amount) AS total_paid
-               FROM booking_payment GROUP BY booking_id
-         ) pay ON pay.booking_id = b.booking_id
-        ORDER BY b.start_at DESC
-        FETCH FIRST 100 ROWS ONLY`,
-    );
-    const counts = await queryRows("SELECT COUNT(*) AS total_count FROM booking");
-    for (const booking of bookings) booking.has_payment_proof = booking.has_payment_proof === "Y";
-    return sendJson(res, 200, { bookings, total_count: Number(counts[0]?.total_count || 0) });
-  }
-
-  if (path === "/api/admin/payment-proof") {
-    ensureAdmin(req);
-    const bookingId = parsePositiveId(url.searchParams.get("booking_id"), "Choose a valid booking.");
-    const proof = await withConnection(async (connection) => {
+     …827 tokens truncated…nnection) => {
       const result = await connection.execute(
         `SELECT payment_proof, payment_proof_mime_type
            FROM booking WHERE booking_id = :booking_id`,
