@@ -5,11 +5,11 @@
       "name": "StudioBook server",
       "type": "node",
       "request": "launch",
-      "program": "${workspaceFolder}/dist/server.js",
+      "program": "${workspaceFolder}/innovation/apps/studiobook/dist/server.js",
       "preLaunchTask": "StudioBook: build",
-      "envFile": "${workspaceFolder}/.env",
+      "envFile": "${workspaceFolder}/innovation/apps/studiobook/.env",
       "outFiles": [
-        "${workspaceFolder}/dist/**/*.js"
+        "${workspaceFolder}/innovation/apps/studiobook/dist/**/*.js"
       ],
       "skipFiles": [
         "<node_internals>/**"

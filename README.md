@@ -36,7 +36,7 @@ The design includes a five-entity ERD, normalization notes, and a data dictionar
 - [Data dictionary](docs/design/data_dictionary.md)
 - [Normalization notes](docs/design/normalization.md)
 
-The required untouched 500+ row raw dataset, dataset card, quality counts, real normalization examples, and raw-field mapping still need to be added.
+The dataset card is in [`data/dataset_card.md`](data/dataset_card.md). Add the original, anonymized 500+ row dataset under `data/raw/`, then record its source, quality counts, normalization examples, and raw-field mapping. No dataset was supplied with this project, so the raw data is still pending.
 
 ### Phase III — Oracle PDB setup
 
@@ -44,7 +44,7 @@ The required untouched 500+ row raw dataset, dataset card, quality counts, real 
 
 ### Phase IV — Tables and data
 
-Oracle scripts create the tables, constraints, indexes, views, sample records, and integrity checks under `database/`. The exam's staging, cleaning, bulk-load, delete-rule, and run-evidence items still need to be completed against your PDB.
+Oracle scripts create the tables, constraints, indexes, views, sample records, and integrity checks under `database/`. The exam’s staging, cleaning, bulk-load, delete-rule, and run-evidence items still need to be completed against your PDB.
 
 ### Phase V — PL/SQL and analysis
 
@@ -61,11 +61,11 @@ The repository includes audit packages and triggers, booking validation, and pro
 - [Audit package and triggers](plsql/audit/01_pkg_audit.pks)
 - [Database validation script](database/tests/02_plsql_validation.sql)
 
-Run these against your own PDB and include the results and security evidence in your submission.
+Run these against your own PDB and place the results and security evidence in `screenshots/`.
 
 ### Phase VII — Web app and presentation
 
-StudioBook's local web app is written in TypeScript and connects to Oracle through the database package. Client and photographer portals and automated MoMo checkout remain future ideas.
+StudioBook’s local web app is written in TypeScript and connects to Oracle through the database package. Client and photographer portals and automated MoMo checkout remain future ideas.
 
 - [Innovation app guide](innovation/README.md)
 - [TypeScript server](innovation/apps/studiobook/src/server.ts)
@@ -77,23 +77,26 @@ StudioBook's local web app is written in TypeScript and connects to Oracle throu
 Requirements: Node.js 22 or newer and an Oracle database with the StudioBook schema and PL/SQL package installed.
 
 ```sh
+cd innovation/apps/studiobook
 npm install
 cp .env.example .env
 npm run build
 npm start
 ```
 
-Set `DB_USER`, `DB_PASSWORD`, `DB_CONNECT_STRING`, and `STUDIOBOOK_ADMIN_PASSWORD` in `.env`. Keep `.env` private. The server listens on `0.0.0.0` by default; set `HOST=127.0.0.1` to limit it to your computer.
+Set `DB_USER`, `DB_PASSWORD`, `DB_CONNECT_STRING`, and `STUDIOBOOK_ADMIN_PASSWORD` in `innovation/apps/studiobook/.env`. Keep `.env` private. The server listens on `0.0.0.0` by default; set `HOST=127.0.0.1` to limit it to your computer.
 
 ## Folder guide
 
-- `database/setup/` — Phase III setup guide and scripts
-- `database/ddl/`, `database/dml/`, `database/tests/` — Phase IV schema, sample data, and checks
-- `docs/business_process/` — Phase I BPMN diagram and notes
-- `docs/design/` — Phase II ERD, dictionary, and normalization
-- `plsql/` and `queries/` — Phase V and VI database logic and reports
-- `innovation/apps/studiobook/src/` — Phase VII TypeScript app
-- `innovation/apps/studiobook/static/` — Phase VII web page and styles
-- `innovation/README.md` — app setup notes
-- `docs/proposal/` — future portal design and the second BPMN view
-- `.vscode/` — workspace settings, tasks, and launch setup
+| Phase | Work | Project folders |
+| --- | --- | --- |
+| I | Business process and two BPMN diagrams | `docs/business_process/`, `docs/proposal/` |
+| II | Data sourcing, normalization, and logical design | `data/`, `docs/design/` |
+| III | Oracle PDB and tablespace setup | `database/setup/`, `screenshots/` |
+| IV | Tables, constraints, loading, and data checks | `database/ddl/`, `database/dml/`, `database/tests/` |
+| V | PL/SQL booking logic and SQL analysis | `plsql/packages/`, `plsql/analytics/`, `queries/` |
+| VI | Rules, security, auditing, and transaction tracing | `plsql/audit/`, `trace/`, `screenshots/` |
+| VII | TypeScript web app and presentation | `innovation/apps/studiobook/`, `docs/proposal/` |
+
+The project setup for the local web app is kept inside `innovation/apps/studiobook/`. VS Code launch and build tasks are in `.vscode/`.
+

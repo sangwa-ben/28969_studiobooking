@@ -1,14 +1,16 @@
 # Innovation demo app
 
-StudioBook's Phase VII web demo lives in `apps/studiobook/`. It contains the TypeScript server, browser code, and static page.
+StudioBook’s Phase VII demo lives in `apps/studiobook/`. The folder holds the TypeScript server, browser code, static page, and the Node setup needed to run it.
 
-Run the app from the repository root so it uses the root Node configuration and `.env` file:
+From the repository root, start it with:
 
 ```sh
+cd innovation/apps/studiobook
 npm install
 cp .env.example .env
 npm run build
 npm start
 ```
 
-Set the Oracle connection and admin password in the root `.env`. See the [main README](../README.md) for the capstone phases and `database/setup/README.md` for the Oracle setup guide.
+Set the Oracle connection and admin password in `.env`. Keep that file private. See the [main README](../README.md) for the seven project phases and `../../database/setup/README.md` for the Oracle setup guide.
+

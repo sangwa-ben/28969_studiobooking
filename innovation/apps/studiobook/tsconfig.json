@@ -5,7 +5,7 @@
     "moduleResolution": "Node16",
     "lib": ["ES2022", "DOM"],
     "types": ["node"],
-    "rootDir": "innovation/apps/studiobook/src",
+    "rootDir": "src",
     "outDir": "dist",
     "strict": false,
     "esModuleInterop": true,
@@ -13,5 +13,5 @@
     "forceConsistentCasingInFileNames": true,
     "noEmitOnError": true
   },
-  "include": ["innovation/apps/studiobook/src/**/*.ts"]
+  "include": ["src/**/*.ts"]
 }

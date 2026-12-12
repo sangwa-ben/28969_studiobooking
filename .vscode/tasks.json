@@ -5,6 +5,9 @@
       "label": "StudioBook: build",
       "type": "npm",
       "script": "build",
+      "options": {
+        "cwd": "${workspaceFolder}/innovation/apps/studiobook"
+      },
       "group": {
         "kind": "build",
         "isDefault": true
@@ -15,6 +18,9 @@
       "label": "StudioBook: checks",
       "type": "npm",
       "script": "test",
+      "options": {
+        "cwd": "${workspaceFolder}/innovation/apps/studiobook"
+      },
       "group": {
         "kind": "test",
         "isDefault": true
