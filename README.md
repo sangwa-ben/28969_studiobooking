@@ -64,6 +64,3 @@ Set `DB_USER`, `DB_PASSWORD`, `DB_CONNECT_STRING`, and `STUDIOBOOK_ADMIN_PASSWOR
 
 Open the project folder in VS Code and install the suggested Oracle SQL Developer extension for SQL and PL/SQL files. Use **Terminal → Run Task** for builds and checks, and press **F5** to launch the app after creating `.env`.
 
-## References
-
-[Add your sources in APA format, or remove this section.]
