@@ -63,14 +63,17 @@ reports that combine old and new financial data.
 ## 4. Start the app
 
 ```sh
+cd innovation/apps/studiobook
 npm install
+cp .env.example .env
 npm run build
 npm start
 ```
 
 Set `DB_USER`, `DB_PASSWORD`, `DB_CONNECT_STRING`, and
-`STUDIOBOOK_ADMIN_PASSWORD` in `.env`. The app requires a reachable Oracle
-database. Open <http://127.0.0.1:8000> after it starts.
+`STUDIOBOOK_ADMIN_PASSWORD` in `innovation/apps/studiobook/.env`. The app
+requires a reachable Oracle database. Open <http://127.0.0.1:8000> after it
+starts.
 
 Run `npm test` for the TypeScript domain checks. Run
 `database/tests/02_plsql_validation.sql` in SQL Developer or SQLcl after
