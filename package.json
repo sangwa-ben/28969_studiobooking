@@ -1,0 +1,21 @@
+{
+  "name": "studiobook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Studio booking system using TypeScript, Oracle SQL, and PL/SQL",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "test": "npm run build && node --test dist/domain.test.js"
+  },
+  "dependencies": {
+    "oracledb": "^26.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^7.0.2"
+  }
+}

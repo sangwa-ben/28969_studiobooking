@@ -1,0 +1,6 @@
+database/**/*.sql linguist-language=SQL linguist-detectable
+queries/**/*.sql linguist-language=SQL linguist-detectable
+plsql/*.sql linguist-language=PLSQL
+plsql/**/*.sql linguist-language=PLSQL
+*.pkb linguist-language=PLSQL
+*.pks linguist-language=PLSQL

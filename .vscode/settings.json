@@ -1,0 +1,23 @@
+{
+  "editor.insertSpaces": true,
+  "editor.tabSize": 2,
+  "editor.wordWrap": "on",
+  "files.associations": {
+    "*.pkb": "sql",
+    "*.pck": "sql",
+    "*.plb": "sql",
+    "*.pks": "sql"
+  },
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/.env": true,
+    "**/dist": true,
+    "**/node_modules": true
+  },
+  "search.exclude": {
+    "**/dist": true,
+    "**/node_modules": true
+  },
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "typescript.tsdk": "node_modules/typescript/lib"
+}

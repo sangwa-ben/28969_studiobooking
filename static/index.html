@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Benx Artistic | Book a Session</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Benx Artistic home">
+      BENX ARTISTIC
+      <span>PHOTOGRAPHY &amp; STUDIO</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <button id="bookTab" class="tab-button active" type="button" aria-controls="bookingPage">BOOK</button>
+      <button id="adminTab" class="tab-button" type="button" aria-controls="adminPage">ADMIN</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="bookingPage">
+      <div class="hero">
+        <h1>Book Your Session</h1>
+        <p>Choose your service, package and available time.</p>
+        <p id="connectionStatus" class="connection-status" role="status">Loading studio packages…</p>
+      </div>
+
+      <section class="panel" aria-labelledby="service-title">
+        <h2 id="service-title">1. Choose a service</h2>
+        <div class="grid">
+          <button class="choice active" type="button" data-service="PHOTO_SESSION">
+            <strong>Photoshoot</strong>
+            <span class="muted">Book a session with Benx Artistic</span>
+          </button>
+          <button class="choice" type="button" data-service="STUDIO_RENTAL">
+            <strong>Studio Rental</strong>
+            <span class="muted">Rent the studio for your own session</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="package-title">
+        <h2 id="package-title">2. Select a package</h2>
+        <div class="grid package-grid" id="packages" aria-live="polite">
+          <p class="notice">Loading packages…</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="time-title">
+        <h2 id="time-title">3. Choose date and start time</h2>
+        <div class="row">
+          <div>
+            <label for="bookingDate">Booking date</label>
+            <input id="bookingDate" type="date" required>
+          </div>
+          <div>
+            <label for="bookingTime">Start time</label>
+            <select id="bookingTime" required disabled>
+              <option value="">Choose a package and date</option>
+            </select>
+          </div>
+        </div>
+        <p class="notice">Unavailable times are removed automatically. Sessions run from 9:00 AM to 6:00 PM.</p>
+        <p id="availabilityMessage" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="details-title">
+        <h2 id="details-title">4. Your details</h2>
+        <form id="bookingForm">
+          <div class="row">
+            <div>
+              <label for="customerName">Full name</label>
+              <input id="customerName" name="name" autocomplete="name" maxlength="161" placeholder="Your full name" required>
+            </div>
+            <div>
+              <label for="customerPhone">Phone number</label>
+              <input id="customerPhone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+250 7XX XXX XXX" required>
+            </div>
+          </div>
+          <label for="customerEmail">Email address</label>
+          <input id="customerEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+          <label for="customerNotes">Session details <span class="muted">(optional)</span></label>
+          <input id="customerNotes" name="notes" maxlength="500" placeholder="Tell us briefly what you need">
+
+          <div class="summary">
+            <div>
+              <strong id="summaryTitle">Photoshoot</strong>
+              <div class="muted" id="summaryWhen">Choose a package, date and time</div>
+            </div>
+            <div class="price" id="total">— RWF</div>
+          </div>
+          <div class="deposit-summary">
+            <span>50% deposit now: <strong id="depositAmount">— RWF</strong></span>
+            <span>Remaining balance at studio: <strong id="studioBalance">— RWF</strong></span>
+            <p id="depositInstructions" class="deposit-instructions">
+              Send the 50% deposit to <strong id="momoRecipient">Benx Artistic</strong><span id="momoAccount"></span>, then upload your payment screenshot below. Pay the remaining half at the studio.
+            </p>
+          </div>
+
+          <label for="paymentProof">50% deposit payment screenshot</label>
+          <input id="paymentProof" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <p class="notice">Upload a JPG, PNG, or WEBP screenshot (maximum 5 MB). The studio will review it before confirming your booking.</p>
+
+          <button class="primary" id="bookButton" type="submit" disabled>SUBMIT FOR APPROVAL</button>
+          <p id="bookingPaymentNotice" class="notice">Pay half now and upload the screenshot. Pay the remaining half at the studio.</p>
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+
+    <section id="adminPage" hidden>
+      <div class="hero">
+        <h1>Admin Bookings</h1>
+        <p>Private booking and income dashboard.</p>
+      </div>
+
+      <section class="panel" id="adminLoginPanel">
+        <h2>Admin sign in</h2>
+        <form id="adminLoginForm" class="admin-login-form">
+          <label for="adminPassword">Admin password</label>
+          <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+          <button class="primary" type="submit">SIGN IN</button>
+          <p id="adminMessage" class="message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <div id="adminDashboard" hidden>
+        <section class="panel admin-toolbar">
+          <div>
+            <strong id="bookingCount">0 bookings</strong>
+            <span class="muted">· Admin session expires after 30 minutes</span>
+          </div>
+          <div class="admin-tools">
+            <button class="smallbtn" id="refreshAdmin" type="button">Refresh</button>
+            <button class="smallbtn" id="exportBookings" type="button">Export CSV</button>
+            <button class="smallbtn" id="adminLogout" type="button">Sign out</button>
+          </div>
+        </section>
+        <p id="adminSessionMessage" class="message" role="status" aria-live="polite"></p>
+
+        <section class="panel">
+          <h2>Bookings</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th><th>Service</th><th>Date &amp; time</th>
+                  <th>Package</th><th>Payments</th><th>Status</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="bookingRows">
+                <tr><td class="empty" colspan="7">Sign in to load bookings.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="income-title">
+          <div class="section-title">
+            <div>
+              <h2 id="income-title">Monthly income</h2>
+              <p class="muted">Admin only · Payments received this month</p>
+            </div>
+            <strong class="price" id="monthIncome">— RWF</strong>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Month</th><th>Income received</th></tr></thead>
+              <tbody id="incomeRows"><tr><td class="empty" colspan="2">Loading income…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Recent payments</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Customer</th><th>Booking</th><th>Amount</th><th>Method</th><th>Date</th></tr>
+              </thead>
+              <tbody id="paymentRows">
+                <tr><td class="empty" colspan="5">Loading payments…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <details class="panel">
+          <summary>Record a payment</summary>
+          <form id="paymentForm" class="stacked-form">
+            <label for="paymentBooking">Booking</label>
+            <select id="paymentBooking" name="booking_id" required>
+              <option value="">Choose a booking with a balance</option>
+            </select>
+            <label for="paymentAmount">Amount received (RWF)</label>
+            <input id="paymentAmount" name="amount" type="number" min="1" step="1" required>
+            <label for="paymentMethod">Payment method</label>
+            <select id="paymentMethod" name="payment_method" required>
+              <option value="">Choose a method</option>
+              <option value="CASH">Cash</option>
+              <option value="CARD">Card</option>
+              <option value="MOBILE_MONEY">Mobile money</option>
+              <option value="BANK_TRANSFER">Bank transfer</option>
+              <option value="OTHER">Other</option>
+            </select>
+            <label for="paymentNotes">Note <span class="muted">(optional)</span></label>
+            <input id="paymentNotes" name="notes" maxlength="500">
+            <button class="primary" type="submit">RECORD PAYMENT</button>
+            <p id="paymentMessage" class="message" role="status" aria-live="polite"></p>
+          </form>
+        </details>
+
+        <details class="panel">
+          <summary>Manage clients</summary>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Email</th><th>Phone</th></tr>
+              </thead>
+              <tbody id="clientRows">
+                <tr><td class="empty" colspan="3">Loading clients…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <form id="clientForm" class="stacked-form">
+            <div class="row">
+              <div>
+                <label for="clientFirstName">First name</label>
+                <input id="clientFirstName" name="first_name" maxlength="80" required>
+              </div>
+              <div>
+                <label for="clientLastName">Last name</label>
+                <input id="clientLastName" name="last_name" maxlength="80" required>
+              </div>
+            </div>
+            <label for="clientEmail">Email address</label>
+            <input id="clientEmail" name="email" type="email" maxlength="254" required>
+            <label for="clientPhone">Phone number <span class="muted">(optional)</span></label>
+            <input id="clientPhone" name="phone" type="tel" maxlength="32">
+            <button class="primary" type="submit">ADD CLIENT</button>
+            <p id="clientMessage" class="message" role="status" aria-live="polite"></p>
+          </form>
+        </details>
+
+        <details class="panel">
+          <summary>Manage service packages</summary>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Package</th><th>Duration</th><th>Price</th><th>Description</th></tr>
+              </thead>
+              <tbody id="packageRows">
+                <tr><td class="empty" colspan="4">Loading packages…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <form id="packageForm" class="stacked-form">
+            <label for="packageName">Package name</label>
+            <input id="packageName" name="package_name" maxlength="100" required>
+            <label for="packageDescription">Description <span class="muted">(optional)</span></label>
+            <input id="packageDescription" name="description" maxlength="500">
+            <div class="row">
+              <div>
+                <label for="packageDuration">Duration (minutes)</label>
+                <input id="packageDuration" name="duration_minutes" type="number" min="1" max="99999" step="1" required>
+              </div>
+              <div>
+                <label for="packagePrice">Price (RWF)</label>
+                <input id="packagePrice" name="price" type="number" min="0" step="1" required>
+              </div>
+            </div>
+            <button class="primary" type="submit">ADD PACKAGE</button>
+            <p id="packageMessage" class="message" role="status" aria-live="polite"></p>
+          </form>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="cancelDialog" class="confirm-dialog" aria-labelledby="cancelDialogTitle">
+    <h3 id="cancelDialogTitle">Cancel confirmed booking</h3>
+    <p id="cancelDialogBody" class="muted"></p>
+    <div class="dialog-actions">
+      <button id="cancelKeepDepositBtn" class="smallbtn" type="button">Cancel &amp; keep deposit</button>
+      <button id="cancelRefundBtn" class="smallbtn danger" type="button">Cancel &amp; refund payments</button>
+      <button id="cancelDismissBtn" class="smallbtn" type="button">Keep booking</button>
+    </div>
+  </dialog>
+
+  <footer>© Benx Artistic · Photography &amp; Studio Rental</footer>
+</body>
+</html>
