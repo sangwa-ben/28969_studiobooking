@@ -6,7 +6,7 @@
       "type": "npm",
       "script": "build",
       "options": {
-        "cwd": "${workspaceFolder}/innovation/apps/studiobook"
+        "cwd": "${workspaceFolder}/app"
       },
       "group": {
         "kind": "build",
@@ -19,7 +19,7 @@
       "type": "npm",
       "script": "test",
       "options": {
-        "cwd": "${workspaceFolder}/innovation/apps/studiobook"
+        "cwd": "${workspaceFolder}/app"
       },
       "group": {
         "kind": "test",

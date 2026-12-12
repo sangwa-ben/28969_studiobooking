@@ -28,7 +28,7 @@
 | IV | Tables, data loading, and checks | `database/ddl/`, `database/dml/`, `database/tests/` |
 | V | PL/SQL features and SQL analysis | `plsql/`, `queries/` |
 | VI | Rules, security, auditing, and tracing | `plsql/audit/`, `trace/`, `screenshots/` |
-| VII | TypeScript web app | `innovation/apps/studiobook/` |
+| VII | TypeScript web app | `app/` |
 
 **Still to add:** the anonymized 500+ row source dataset, completed Oracle setup and cleaning work, and evidence from your own database runs.
 
@@ -38,7 +38,7 @@ Use Node.js 22+ and an Oracle database with the StudioBook schema and PL/SQL pac
 Copy the example environment file, then enter your Oracle connection and admin password.
 
 ```sh
-cd innovation/apps/studiobook
+cd app
 npm install
 cp .env.example .env
 npm run build

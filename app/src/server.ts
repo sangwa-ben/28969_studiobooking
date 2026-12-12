@@ -1,4 +1,4 @@
-Warning: truncated output (original token count: 7827)
+Warning: truncated output (original token count: 7816)
 Total output lines: 766
 
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
@@ -173,7 +173,7 @@ function errorPayload(error: unknown): { error: string } {
   if (error instanceof Error) {
     const missingConfig = /^Missing database configuration: (.+)$/.exec(error.message);
     if (missingConfig) {
-      return { error: `Add ${missingConfig[1]} to innovation/apps/studiobook/.env, then restart the app.` };
+      return { error: `Add ${missingConfig[1]} to app/.env, then restart the app.` };
     }
   }
   if (Number((error as { errorNum?: number })?.errorNum) === 1) {
@@ -253,7 +253,7 @@ async function serveHome(res: ServerResponse): Promise<void> {
   try {
     let html = await readFile(resolve(STATIC, "index.html"), "utf8");
     if (!process.env.DB_PASSWORD) {
-      const message = "Set DB_PASSWORD in innovation/apps/studiobook/.env, then restart the app to load packages.";
+      const message = "Set DB_PASSWORD in app/.env, then restart the app to load packages.";
       html = html
         .replace("Loading studio packages…", "Oracle settings need attention.")
         .replace('<p class="notice">Loading packages…</p>', `<p class="notice">${message}</p>`);
@@ -320,103 +320,7 @@ async function routeGet(req: IncomingMessage, res: ServerResponse, url: URL): Pr
     const rows = await queryRows(
       "SELECT SYS_CONTEXT('USERENV','CON_NAME') AS container, SYS_CONTEXT('USERENV','SERVICE_NAME') AS service FROM dual",
     );
-    return sendJson(res, 200, { ok: true, mode: "oracle", ...rows[0] });
-  }
-
-  if (path === "/api/admin/session") {
-    const expiresIn = sessionRemaining(req);
-    return sendJson(res, 200, { authenticated: expiresIn > 0, expires_in: expiresIn });
-  }
-
-  if (path === "/api/options") {
-    const packages = await queryRows(
-      `SELECT package_id AS id, package_name AS label, description,
-              duration_minutes, price
-         FROM service_package
-        WHERE is_active = 'Y'
-        ORDER BY duration_minutes, package_name`,
-    );
-    return sendJson(res, 200, {
-      packages,
-      payment_instructions: {
-        recipient_name: process.env.STUDIOBOOK_MOMO_NAME?.trim() || "Benx Artistic",
-        momo_number: process.env.STUDIOBOOK_MOMO_NUMBER?.trim() || "",
-        merchant_code: process.env.STUDIOBOOK_MOMO_CODE?.trim() || "",
-      },
-    });
-  }
-
-  if (path === "/api/availability") {
-    const day = url.searchParams.get("date") || "";
-    const duration = Number(url.searchParams.get("duration_minutes"));
-    const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day);
-    const dateParts = dateMatch?.slice(1).map(Number);
-    const dateObject = dateParts ? new Date(dateParts[0], dateParts[1] - 1, dateParts[2]) : null;
-    const validDate = Boolean(dateParts && dateObject
-      && dateObject.getFullYear() === dateParts[0]
-      && dateObject.getMonth() === dateParts[1] - 1
-      && dateObject.getDate() === dateParts[2]);
-    if (!validDate || !Number.isInteger(duration) || duration < 1 || duration > 480) {
-      throw new HttpError(400, "Choose a valid date and package.");
-    }
-    const now = new Date();
-    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-    if (day < today) throw new HttpError(400, "Choose today or a future date.");
-    const rows = await queryRows(
-      `WITH slots AS (
-           SELECT TO_TIMESTAMP(
-                      :booking_date || ' ' ||
-     …827 tokens truncated…nnection) => {
-      const result = await connection.execute(
-        `SELECT payment_proof, payment_proof_mime_type
-           FROM booking WHERE booking_id = :booking_id`,
-        { booking_id: bookingId },
-        { outFormat: oracledb.OUT_FORMAT_OBJECT },
-      );
-      const rows = rowsAsObjects(result.rows);
-      return rows[0];
-    });
-    if (!proof) throw new HttpError(404, "Payment screenshot not found.");
-    const proofBytes = proof.payment_proof;
-    if (!Buffer.isBuffer(proofBytes)) throw new HttpError(404, "Payment screenshot not found.");
-    res.writeHead(200, {
-      "Content-Type": String(proof.payment_proof_mime_type || "application/octet-stream"),
-      "Content-Length": proofBytes.length,
-      "Content-Disposition": "inline",
-      "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff",
-    });
-    res.end(proofBytes);
-    return;
-  }
-
-  if (path === "/api/clients") {
-    ensureAdmin(req);
-    const clients = await queryRows(
-      `SELECT client_id AS id, first_name || ' ' || last_name AS label, email, phone
-         FROM client ORDER BY first_name, last_name, client_id`,
-    );
-    return sendJson(res, 200, { clients });
-  }
-
-  if (path === "/api/financials") {
-    ensureAdmin(req);
-    const [monthRows, outstandingRows, monthlyIncome, recentPayments] = await Promise.all([
-      queryRows(
-        `SELECT COALESCE(SUM(amount), 0) AS month_income
-           FROM booking_payment
-          WHERE paid_at >= TRUNC(SYSDATE, 'MM')
-            AND paid_at < ADD_MONTHS(TRUNC(SYSDATE, 'MM'), 1)`,
-      ),
-      queryRows("SELECT COALESCE(SUM(balance_due), 0) AS outstanding FROM v_booking_balance"),
-      queryMonthlyIncome(6),
-      queryRows(
-        `SELECT p.payment_id, p.booking_id,
-                CASE WHEN c.client_id IS NOT NULL
-                     THEN c.first_name || ' ' || c.last_name
-                     ELSE f.first_name || ' ' || f.last_name END AS client_name,
-                p.amount, p.payment_method,
-                TO_CHAR(p.paid_at, 'YYYY-MM-DD"T"HH24:MI') AS paid_at, p.notes
+    return sendJson(res, 200, { ok: true, mo…1816 tokens truncated…TO_CHAR(p.paid_at, 'YYYY-MM-DD"T"HH24:MI') AS paid_at, p.notes
            FROM booking_payment p
            JOIN booking b ON b.booking_id = p.booking_id
            LEFT JOIN client c ON c.client_id = b.client_id

@@ -19,5 +19,5 @@
     "**/node_modules": true
   },
   "typescript.enablePromptUseWorkspaceTsdk": true,
-  "typescript.tsdk": "innovation/apps/studiobook/node_modules/typescript/lib"
+  "typescript.tsdk": "app/node_modules/typescript/lib"
 }

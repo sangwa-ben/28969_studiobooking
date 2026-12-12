@@ -63,7 +63,7 @@ reports that combine old and new financial data.
 ## 4. Start the app
 
 ```sh
-cd innovation/apps/studiobook
+cd app
 npm install
 cp .env.example .env
 npm run build
@@ -71,7 +71,7 @@ npm start
 ```
 
 Set `DB_USER`, `DB_PASSWORD`, `DB_CONNECT_STRING`, and
-`STUDIOBOOK_ADMIN_PASSWORD` in `innovation/apps/studiobook/.env`. The app
+`STUDIOBOOK_ADMIN_PASSWORD` in `app/.env`. The app
 requires a reachable Oracle database. Open <http://127.0.0.1:8000> after it
 starts.
 
