@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 8140)
+Total output lines: 920
+
 interface PackageItem {
   id: number;
   label: string;
@@ -292,13 +295,14 @@ async function loadPackages() {
       fetch("/api/health"),
       fetch("/api/options"),
     ]);
-    if (!healthResponse.ok || !optionsResponse.ok) {
-      throw new Error("The studio could not load its packages.");
-    }
     const [health, options] = await Promise.all([
       healthResponse.json(),
       optionsResponse.json(),
     ]);
+    if (!healthResponse.ok || !optionsResponse.ok) {
+      const failure = !healthResponse.ok ? health : options;
+      throw new Error(failure.error || "The studio could not load its packages.");
+    }
     updateBookingButton();
     packages = options.packages || [];
     const instructions = options.payment_instructions || {};
@@ -441,20 +445,7 @@ function renderBookings() {
           approve.addEventListener("click", () => approveBooking(booking.booking_id, approve));
           group.append(approve);
         } else {
-          const missingProof = document.createElement("span");
-          missingProof.className = "cell-meta";
-          missingProof.textContent = "No screenshot";
-          group.append(missingProof);
-        }
-      } else if (booking.status === "CONFIRMED") {
-        const complete = document.createElement("button");
-        complete.className = "smallbtn";
-        complete.type = "button";
-        complete.textContent = "Complete";
-        complete.addEventListener("click", () => completeBooking(booking.booking_id, complete));
-        group.append(complete);
-      }
-      const cancel = document.createElement("button");
+          const missingProof = document.createElement("s…140 tokens truncated…Element("button");
       cancel.className = "smallbtn";
       cancel.type = "button";
       cancel.textContent = "Cancel";
