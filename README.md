@@ -67,8 +67,9 @@ Run these against your own PDB and include the results and security evidence in 
 
 StudioBook's local web app is written in TypeScript and connects to Oracle through the database package. Client and photographer portals and automated MoMo checkout remain future ideas.
 
-- [TypeScript server](src/server.ts)
-- [Browser app](src/client.ts)
+- [Innovation app guide](innovation/README.md)
+- [TypeScript server](innovation/apps/studiobook/src/server.ts)
+- [Browser app](innovation/apps/studiobook/src/client.ts)
 - [Portal proposal](docs/proposal/portal_scope.md)
 
 ## Run locally
@@ -91,6 +92,8 @@ Set `DB_USER`, `DB_PASSWORD`, `DB_CONNECT_STRING`, and `STUDIOBOOK_ADMIN_PASSWOR
 - `docs/business_process/` — Phase I BPMN diagram and notes
 - `docs/design/` — Phase II ERD, dictionary, and normalization
 - `plsql/` and `queries/` — Phase V and VI database logic and reports
-- `src/` and `static/` — Phase VII TypeScript app and web files
+- `innovation/apps/studiobook/src/` — Phase VII TypeScript app
+- `innovation/apps/studiobook/static/` — Phase VII web page and styles
+- `innovation/README.md` — app setup notes
 - `docs/proposal/` — future portal design and the second BPMN view
 - `.vscode/` — workspace settings, tasks, and launch setup

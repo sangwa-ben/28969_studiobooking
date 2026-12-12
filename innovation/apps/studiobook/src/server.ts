@@ -8,7 +8,7 @@ import { parseLocalDateTime, parseMoney, splitName } from "./domain";
 type JsonObject = Record<string, any>;
 
 const ROOT = resolve(__dirname, "..");
-const STATIC = resolve(ROOT, "static");
+const STATIC = resolve(ROOT, "innovation", "apps", "studiobook", "static");
 const CLIENT = resolve(ROOT, "dist", "client.js");
 const COOKIE_NAME = "studiobook_admin_session";
 const SESSION_TTL_SECONDS = 30 * 60;
